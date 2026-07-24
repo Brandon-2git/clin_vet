@@ -1,0 +1,30 @@
+services:
+  app_vet:
+    build: veterinaria
+    mem_limit: 512m
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:mysql://clinica_vet:3306/veterinaria?createDatabaseIfNotExist=true&serverTimezone=UTC
+      DB_USER_NAME: admin
+      DB_PASSWORD: admin
+      DB_PLATFORM: org.hibernate.dialect.MySQLDialect
+    restart: always
+    depends_on:
+      clinica_vet:
+        condition: service_healthy
+  clinica_vet:
+    image: mysql:8.4
+    ports:
+      - "3306:3306"
+    container_name: mysql-veterinaria
+    environment:
+      MYSQL_ROOT_PASSWORD: admin
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: admin
+      MYSQL_DATABASE: veterinaria
+    restart: always
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 10s
+      retries: 10	
