@@ -1,0 +1,12 @@
+com\todoCode\veterinaria\dto\DuenioMascotaDto.class
+com\todoCode\veterinaria\model\Mascota.class
+com\todoCode\veterinaria\service\MascotaService.class
+com\todoCode\veterinaria\service\IDuenioService.class
+com\todoCode\veterinaria\model\Duenio.class
+com\todoCode\veterinaria\VeterinariaApplication.class
+com\todoCode\veterinaria\service\IMascotaService.class
+com\todoCode\veterinaria\repository\IDuenioRepository.class
+com\todoCode\veterinaria\service\DuenioService.class
+com\todoCode\veterinaria\controller\MascotaController.class
+com\todoCode\veterinaria\controller\DuenioController.class
+com\todoCode\veterinaria\repository\IMascotaRepository.class
